@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аня, свидание?</title>
+<meta name="theme-color" content="#ffd6e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff4fa3;
+    --pink-deep:#d81b78;
+    --ink:#4a1030;
+    --gold:#e8b86a;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,#ffe9f3 0%,#ffc9e1 50%,#ffb3d6 100%);
+    background-size:200% 200%;
+    background-attachment:fixed;
+    animation:bg 14s ease-in-out infinite;
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:28px 16px 48px;
+    overflow-x:hidden;
+  }
+  @keyframes bg{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+
+  /* фон */
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;animation:drift 12s ease-in-out infinite}
+  .b1{width:320px;height:320px;background:#ff8cc6;top:-80px;left:-90px}
+  .b2{width:380px;height:380px;background:#ffd9a8;bottom:-120px;right:-120px;opacity:.45;animation-delay:-5s}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.12)}}
+
+  .spark{position:fixed;color:#fff;z-index:0;pointer-events:none;animation:tw 3.6s ease-in-out infinite;text-shadow:0 0 12px #fff}
+  @keyframes tw{0%,100%{opacity:.2;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
+
+  .float{position:fixed;bottom:-50px;z-index:0;pointer-events:none;opacity:0;animation:floaty linear infinite;filter:drop-shadow(0 4px 8px rgba(216,27,120,.25))}
+  @keyframes floaty{
+    0%{transform:translate(0,0) rotate(0);opacity:0}
+    10%{opacity:.85}
+    90%{opacity:.85}
+    100%{transform:translate(var(--sw),-115vh) rotate(var(--rot));opacity:0}
+  }
+
+  .trail{position:fixed;z-index:5;pointer-events:none;color:var(--pink);font-size:14px;animation:trail .8s ease-out forwards;text-shadow:0 0 8px #fff}
+  @keyframes trail{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,calc(-50% + 22px)) scale(.2) rotate(120deg)}}
+
+  .pop{position:fixed;z-index:10;pointer-events:none;font-size:22px;animation:pop 1s cubic-bezier(.15,.8,.3,1) forwards}
+  @keyframes pop{
+    0%{transform:translate(-50%,-50%) scale(.3);opacity:1}
+    100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(var(--r));opacity:0}
+  }
+
+  /* карточка */
+  main{
+    position:relative;z-index:1;
+    width:100%;max-width:440px;
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:28px;
+    padding:34px 26px 30px;
+    box-shadow:0 20px 60px -20px rgba(216,27,120,.35);
+    animation:card .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes card{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+  .rv{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* вступление */
+  .intro{text-align:center;font-size:15.5px;line-height:1.55;margin-bottom:6px}
+  .intro .l1{font-weight:600}
+  .intro .l2{opacity:.8;margin-top:6px}
+  .wob{display:inline-block;animation:wob 2.4s ease-in-out infinite}
+  @keyframes wob{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.25)}}
+  .down{display:block;text-align:center;font-size:20px;margin:10px 0 4px;animation:bounce 1.4s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink-deep);font-weight:600;text-align:center;margin-top:10px}
+  h1{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+    font-size:clamp(38px,11vw,50px);line-height:1.05;text-align:center;margin:12px 0 10px;
+    background:linear-gradient(110deg,var(--pink-deep),var(--pink),var(--gold),var(--pink),var(--pink-deep));
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:-250% 0}}
+  .sub{text-align:center;font-size:15px;opacity:.75;margin-bottom:26px}
+  .sub i{font-style:normal;display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}}
+
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:22px 0 10px;color:var(--pink-deep)}
+
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chip{
+    appearance:none;border:1.5px solid rgba(216,27,120,.25);background:rgba(255,255,255,.7);
+    color:var(--ink);font:inherit;font-weight:500;font-size:15px;
+    padding:14px 10px;border-radius:16px;cursor:pointer;
+    transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    position:relative;overflow:hidden;
+  }
+  .chip span{font-size:24px;display:inline-block;transition:transform .3s}
+  .chip:hover{transform:translateY(-3px);border-color:var(--pink)}
+  .chip:hover span{animation:jig .6s ease}
+  @keyframes jig{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-18deg) scale(1.3)}60%{transform:rotate(14deg) scale(1.3)}100%{transform:rotate(0) scale(1)}}
+  .chip:active{transform:scale(.96)}
+  .chip.on{
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+    color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(216,27,120,.6);
+  }
+  .chip.on span{animation:beat 1.3s ease-in-out infinite}
+  .chip.wide{grid-column:1/-1}
+
+  #custom{
+    display:none;width:100%;margin-top:10px;
+    font:inherit;padding:14px 16px;border-radius:14px;
+    border:1.5px solid rgba(216,27,120,.3);background:rgba(255,255,255,.85);color:var(--ink);outline:none;
+  }
+  #custom:focus{border-color:var(--pink)}
+  #custom.show{display:block;animation:up .4s ease both}
+
+  .row{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+  input[type=date],input[type=time]{
+    width:100%;font:inherit;padding:14px;border-radius:14px;
+    border:1.5px solid rgba(216,27,120,.3);background:rgba(255,255,255,.85);color:var(--ink);outline:none;
+    accent-color:var(--pink);transition:box-shadow .25s,border-color .25s;
+  }
+  input[type=date]:focus,input[type=time]:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,163,.18)}
+
+  .must{
+    margin-top:22px;padding:14px 16px;border-radius:16px;
+    background:linear-gradient(110deg,rgba(232,184,106,.28),rgba(255,79,163,.2),rgba(232,184,106,.28));
+    background-size:250% 100%;animation:shine 5s linear infinite;
+    border:1.5px dashed rgba(216,27,120,.45);
+    display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:500;cursor:not-allowed;
+    user-select:none;
+  }
+  .must b{font-weight:600}
+  .must .star{font-size:22px;color:var(--pink-deep);animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .must small{display:block;opacity:.6;font-size:12px;margin-top:2px;font-weight:400}
+  .shake{animation:shake .45s !important}
+  @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  .go{
+    width:100%;margin-top:26px;border:0;cursor:pointer;
+    font:inherit;font-weight:600;font-size:16px;letter-spacing:.02em;color:#fff;
+    padding:17px;border-radius:18px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+    box-shadow:0 14px 30px -10px rgba(216,27,120,.7);
+    transition:transform .25s,box-shadow .25s;
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 14px 30px -10px rgba(216,27,120,.7)}50%{box-shadow:0 14px 40px -4px rgba(255,79,163,.95)}}
+  .go::after{
+    content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite;
+  }
+  @keyframes sweep{0%{left:-60%}55%,100%{left:130%}}
+  .go:hover{transform:translateY(-2px)}
+  .go:active{transform:scale(.97)}
+  .hint{text-align:center;font-size:13px;color:var(--pink-deep);min-height:18px;margin-top:12px;font-weight:500}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .rv,main{opacity:1}
+    .float,.spark{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="spark" style="top:8%;left:12%;font-size:20px">✦</div>
+<div class="spark" style="top:18%;right:10%;font-size:14px;animation-delay:1s">✦</div>
+<div class="spark" style="top:62%;left:6%;font-size:16px;animation-delay:2s">✦</div>
+<div class="spark" style="bottom:10%;right:14%;font-size:22px;animation-delay:.5s">✦</div>
+
+<main>
+  <div class="intro">
+    <p class="l1 rv" style="--d:.4s">Я ошибся с твоим вузом <span class="wob">🙈</span></p>
+    <p class="l2 rv" style="--d:1.4s">Но хочу камбэкнуться, и раз ты дала мне такую возможность, то вот… <span class="wob">🔥</span></p>
+    <span class="down rv" style="--d:2.2s">⌄</span>
+  </div>
+
+  <div class="eyebrow rv" style="--d:2.7s">приглашение</div>
+  <h1 class="rv" style="--d:2.9s">Аня, идём на свидание?</h1>
+  <p class="sub rv" style="--d:3.2s">Все тут тыкабельное <i>💖</i></p>
+
+  <div class="rv" style="--d:3.5s">
+    <div class="label">что делаем</div>
+    <div class="chips" id="chips">
+      <button class="chip" data-v="ужин в неаполитанской пиццерии 🍕"><span>🍕</span>Неаполитанская пицца</button>
+      <button class="chip" data-v="бильярд 🎱"><span>🎱</span>Бильярд</button>
+      <button class="chip wide" data-v="пицца и бильярд 🍕🎱"><span>💖</span>И то и то</button>
+      <button class="chip wide" data-v="custom"><span>✨</span>Мой вариант</button>
+    </div>
+    <input id="custom" type="text" placeholder="Что хочешь ты?" maxlength="80">
+  </div>
+
+  <div class="rv" style="--d:3.8s">
+    <div class="label">когда</div>
+    <div class="row">
+      <input type="date" id="date">
+      <input type="time" id="time" value="19:00">
+    </div>
+  </div>
+
+  <div class="must rv" id="must" style="--d:4.1s" title="Этот пункт нельзя отключить">
+    <div class="star">✦</div>
+    <div><b>Обсуждаем, какая ты прекрасная</b><small>обязательный пункт программы</small></div>
+  </div>
+
+  <button class="go rv" id="go" style="--d:4.4s">Выбрать и написать в Telegram 💌</button>
+  <div class="hint" id="hint"></div>
+</main>
+
+<script>
+  const $=s=>document.querySelector(s);
+  const chips=[...document.querySelectorAll('.chip')];
+  const custom=$('#custom'), dateEl=$('#date'), timeEl=$('#time'), hint=$('#hint'), must=$('#must');
+  let pick=null;
+
+  /* дата не раньше сегодня */
+  const t=new Date(), pad=n=>String(n).padStart(2,'0');
+  dateEl.min=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+
+  /* плывущие вверх эмодзи */
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    const set=['💖','✨','🎀','🍕','🎱','💅','🦋','🌸','💗','🍓'];
+    for(let i=0;i<16;i++){
+      const e=document.createElement('div');
+      e.className='float';
+      e.textContent=set[i%set.length];
+      e.style.left=Math.random()*96+'vw';
+      e.style.fontSize=(16+Math.random()*20)+'px';
+      e.style.animationDuration=(11+Math.random()*12)+'s';
+      e.style.animationDelay=(-Math.random()*20)+'s';
+      e.style.setProperty('--sw',(Math.random()*120-60)+'px');
+      e.style.setProperty('--rot',(Math.random()*80-40)+'deg');
+      document.body.appendChild(e);
+    }
+  }
+
+  /* искры за курсором / пальцем */
+  let last=0;
+  addEventListener('pointermove',ev=>{
+    if(reduce)return;
+    const n=performance.now();
+    if(n-last<55)return;
+    last=n;
+    const s=document.createElement('span');
+    s.className='trail';
+    s.textContent=['✦','✧','♡'][Math.floor(Math.random()*3)];
+    s.style.left=ev.clientX+'px';
+    s.style.top=ev.clientY+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),800);
+  });
+
+  /* взрыв эмодзи */
+  function burst(x,y,list,count=12){
+    if(reduce)return;
+    for(let i=0;i<count;i++){
+      const p=document.createElement('span');
+      p.className='pop';
+      p.textContent=list[i%list.length];
+      const a=Math.random()*Math.PI*2, d=50+Math.random()*90;
+      p.style.left=x+'px';
+      p.style.top=y+'px';
+      p.style.setProperty('--x',Math.cos(a)*d+'px');
+      p.style.setProperty('--y',Math.sin(a)*d-30+'px');
+      p.style.setProperty('--r',(Math.random()*160-80)+'deg');
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),1000);
+    }
+  }
+  const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    pick=c.dataset.v;
+    custom.classList.toggle('show',pick==='custom');
+    if(pick==='custom')custom.focus();
+    const [x,y]=center(c);
+    burst(x,y,['💖','✨','🎀'],9);
+    hint.textContent='';
+  }));
+
+  must.addEventListener('click',()=>{
+    must.classList.remove('shake');void must.offsetWidth;must.classList.add('shake');
+    hint.textContent='Этот пункт нельзя отключить 💅';
+    const [x,y]=center(must);
+    burst(x,y,['💅','✨','👑'],8);
+  });
+
+  $('#go').addEventListener('click',()=>{
+    const what=pick==='custom'?custom.value.trim():pick;
+    if(!what){hint.textContent='Выбери, что делаем ✨';return}
+    if(!dateEl.value){hint.textContent='Выбери дату 💗';return}
+    if(!timeEl.value){hint.textContent='Выбери время 💗';return}
+
+    const d=new Date(dateEl.value+'T00:00:00');
+    const dTxt=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);
+    const msg=`Я выбрала: ${what}, ${dTxt}, в ${timeEl.value}. В программе обязательно: обсуждаем, какая я прекрасная ✨`;
+
+    try{navigator.clipboard&&navigator.clipboard.writeText(msg)}catch(e){}
+    hint.textContent='Открываю Telegram… 💌';
+    const [x,y]=center($('#go'));
+    burst(x,y,['💖','🎀','✨','🍕','🎱','🦋','💅','🌸'],24);
+    setTimeout(()=>{location.href='https://t.me/R0M4H?text='+encodeURIComponent(msg)},reduce?0:700);
+  });
+</script>
+</body>
+</html>
