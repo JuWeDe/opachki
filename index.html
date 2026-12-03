@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Аня, свидание?</title>
+<title>Евгения, сыграем?</title>
 <meta name="theme-color" content="#ffd6e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,6 @@
   }
   @keyframes bg{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
 
-  /* фон */
   .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;animation:drift 12s ease-in-out infinite}
   .b1{width:320px;height:320px;background:#ff8cc6;top:-80px;left:-90px}
   .b2{width:380px;height:380px;background:#ffd9a8;bottom:-120px;right:-120px;opacity:.45;animation-delay:-5s}
@@ -56,7 +55,6 @@
     100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(var(--r));opacity:0}
   }
 
-  /* карточка */
   main{
     position:relative;z-index:1;
     width:100%;max-width:440px;
@@ -70,19 +68,18 @@
   }
   @keyframes card{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 
+  /* анимации появления только на обёртках .rv */
   .rv{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
   @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-  /* вступление */
-  .intro{text-align:center;font-size:15.5px;line-height:1.55;margin-bottom:6px}
-  .intro .l1{font-weight:600}
-  .intro .l2{opacity:.8;margin-top:6px}
-  .wob{display:inline-block;animation:wob 2.4s ease-in-out infinite}
-  @keyframes wob{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.25)}}
-  .down{display:block;text-align:center;font-size:20px;margin:10px 0 4px;animation:bounce 1.4s ease-in-out infinite}
-  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .ball{display:block;text-align:center;font-size:40px;margin-bottom:4px}
+  .ball span{display:inline-block;animation:roll 3.4s ease-in-out infinite}
+  @keyframes roll{
+    0%,100%{transform:translateX(-46px) rotate(-360deg)}
+    50%{transform:translateX(46px) rotate(360deg)}
+  }
 
-  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink-deep);font-weight:600;text-align:center;margin-top:10px}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink-deep);font-weight:600;text-align:center;margin-top:8px}
   h1{
     font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
     font-size:clamp(38px,11vw,50px);line-height:1.05;text-align:center;margin:12px 0 10px;
@@ -92,22 +89,29 @@
     animation:shine 6s linear infinite;
   }
   @keyframes shine{to{background-position:-250% 0}}
-  .sub{text-align:center;font-size:15px;opacity:.75;margin-bottom:26px}
+  .sub{text-align:center;font-size:15px;opacity:.8;line-height:1.5}
   .sub i{font-style:normal;display:inline-block;animation:beat 1.2s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}}
 
-  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:22px 0 10px;color:var(--pink-deep)}
+  .date-pill{
+    display:flex;justify-content:center;margin-top:18px;
+  }
+  .date-pill div{
+    padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--pink-deep);
+    background:rgba(255,255,255,.8);border:1.5px solid rgba(216,27,120,.3);
+  }
+
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:24px 0 10px;color:var(--pink-deep)}
 
   .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .chip{
     appearance:none;border:1.5px solid rgba(216,27,120,.25);background:rgba(255,255,255,.7);
-    color:var(--ink);font:inherit;font-weight:500;font-size:15px;
+    color:var(--ink);font:inherit;font-weight:500;font-size:14.5px;line-height:1.25;
     padding:14px 10px;border-radius:16px;cursor:pointer;
     transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
   }
-  .chip span{font-size:24px;display:inline-block;transition:transform .3s}
+  .chip span{font-size:24px;display:inline-block}
   .chip:hover{transform:translateY(-3px);border-color:var(--pink)}
   .chip:hover span{animation:jig .6s ease}
   @keyframes jig{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-18deg) scale(1.3)}60%{transform:rotate(14deg) scale(1.3)}100%{transform:rotate(0) scale(1)}}
@@ -118,6 +122,7 @@
   }
   .chip.on span{animation:beat 1.3s ease-in-out infinite}
   .chip.wide{grid-column:1/-1}
+  .note{font-size:12.5px;opacity:.65;text-align:center;margin-top:10px}
 
   #custom{
     display:none;width:100%;margin-top:10px;
@@ -127,26 +132,43 @@
   #custom:focus{border-color:var(--pink)}
   #custom.show{display:block;animation:up .4s ease both}
 
-  .row{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
-  input[type=date],input[type=time]{
+  input[type=time]{
     width:100%;font:inherit;padding:14px;border-radius:14px;
     border:1.5px solid rgba(216,27,120,.3);background:rgba(255,255,255,.85);color:var(--ink);outline:none;
     accent-color:var(--pink);transition:box-shadow .25s,border-color .25s;
   }
-  input[type=date]:focus,input[type=time]:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,163,.18)}
+  input[type=time]:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,163,.18)}
 
-  .must{
-    margin-top:22px;padding:14px 16px;border-radius:16px;
+  .locked{
+    margin-top:12px;padding:14px 16px;border-radius:16px;
     background:linear-gradient(110deg,rgba(232,184,106,.28),rgba(255,79,163,.2),rgba(232,184,106,.28));
     background-size:250% 100%;animation:shine 5s linear infinite;
     border:1.5px dashed rgba(216,27,120,.45);
     display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:500;cursor:not-allowed;
     user-select:none;
   }
-  .must b{font-weight:600}
-  .must .star{font-size:22px;color:var(--pink-deep);animation:spin 6s linear infinite}
+  .locked b{font-weight:600}
+  .locked .ic{font-size:22px;color:var(--pink-deep)}
+  .locked .spin{animation:spin 6s linear infinite}
+  .locked .bob{animation:bounce 1.4s ease-in-out infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .must small{display:block;opacity:.6;font-size:12px;margin-top:2px;font-weight:400}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .locked small{display:block;opacity:.6;font-size:12px;margin-top:2px;font-weight:400}
+  .ticker{
+    margin-top:12px;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:12px 16px;border-radius:16px;cursor:pointer;user-select:none;
+    background:rgba(255,255,255,.78);border:1.5px solid rgba(216,27,120,.2);
+    font-weight:500;font-size:14.5px;
+  }
+  .ticker b{color:var(--pink-deep);font-family:'Playfair Display',serif;font-style:italic;font-size:19px;margin-right:9px}
+  .ticker .in{display:inline-block;animation:tick .6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes tick{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .txt{
+    width:100%;font:inherit;padding:14px 16px;border-radius:14px;
+    border:1.5px solid rgba(216,27,120,.3);background:rgba(255,255,255,.85);color:var(--ink);outline:none;
+    transition:box-shadow .25s,border-color .25s;
+  }
+  .txt:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,163,.18)}
   .shake{animation:shake .45s !important}
   @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 
@@ -156,7 +178,7 @@
     padding:17px;border-radius:18px;position:relative;overflow:hidden;
     background:linear-gradient(135deg,var(--pink),var(--pink-deep));
     box-shadow:0 14px 30px -10px rgba(216,27,120,.7);
-    transition:transform .25s,box-shadow .25s;
+    transition:transform .25s;
     animation:pulse 2.6s ease-in-out infinite;
   }
   @keyframes pulse{0%,100%{box-shadow:0 14px 30px -10px rgba(216,27,120,.7)}50%{box-shadow:0 14px 40px -4px rgba(255,79,163,.95)}}
@@ -185,43 +207,47 @@
 <div class="spark" style="bottom:10%;right:14%;font-size:22px;animation-delay:.5s">✦</div>
 
 <main>
-  <div class="intro">
-    <p class="l1 rv" style="--d:.4s">Я ошибся с твоим вузом <span class="wob">🙈</span></p>
-    <p class="l2 rv" style="--d:1.4s">Но хочу камбэкнуться, и раз ты дала мне такую возможность, то вот… <span class="wob">🔥</span></p>
-    <span class="down rv" style="--d:2.2s">⌄</span>
+  <div class="rv" style="--d:.3s"><div class="ball"><span>🎱</span></div></div>
+  <div class="rv" style="--d:.5s"><div class="eyebrow">приглашение</div></div>
+  <h1 class="rv" style="--d:.8s">Евгения, сыграем?</h1>
+  <p class="sub rv" style="--d:1.1s">Научу с нуля, обещаю быть терпеливым <i>💖</i></p>
+
+  <div class="date-pill rv" style="--d:1.4s"><div>воскресенье, 6 декабря</div></div>
+
+  <div class="rv" style="--d:1.7s">
+    <div class="label">во сколько</div>
+    <input type="time" id="time" value="18:00">
   </div>
 
-  <div class="eyebrow rv" style="--d:2.7s">приглашение</div>
-  <h1 class="rv" style="--d:2.9s">Аня, идём на свидание?</h1>
-  <p class="sub rv" style="--d:3.2s">Все тыкабельно <i>💖</i></p>
-
-  <div class="rv" style="--d:3.5s">
-    <div class="label">что делаем</div>
+  <div class="rv" style="--d:2s">
+    <div class="label">программа</div>
     <div class="chips" id="chips">
-      <button class="chip" data-v="ужин в неаполитанской пиццерии 🍕"><span>🍕</span>Неаполитанская пицца</button>
-      <button class="chip" data-v="бильярд 🎱"><span>🎱</span>Бильярд</button>
-      <button class="chip wide" data-v="пицца и бильярд 🍕🎱"><span>💖</span>И то и то</button>
+      <button class="chip wide" data-v="бильярд 🎱"><span>🎱</span>Только бильярд</button>
+      <button class="chip" data-v="итальянский ресторан с неаполитанской пиццей 🍕, а потом бильярд 🎱"><span>🍕 → 🎱</span>Сначала пицца</button>
+      <button class="chip" data-v="бильярд 🎱, а потом итальянский ресторан с неаполитанской пиццей 🍕"><span>🎱 → 🍕</span>Потом пицца</button>
       <button class="chip wide" data-v="custom"><span>✨</span>Мой вариант</button>
     </div>
-    <input id="custom" type="text" placeholder="Что хочешь ты?" maxlength="80">
+    <input id="custom" type="text" placeholder="Что ещё хочешь?" maxlength="80">
+    <p class="note">ресторан итальянский, пицца неаполитанская</p>
   </div>
 
-  <div class="rv" style="--d:3.8s">
-    <div class="label">когда</div>
-    <div class="row">
-      <input type="date" id="date">
-      <input type="time" id="time" value="19:00">
-    </div>
-  </div>
-
-  <div class="rv" style="--d:4.1s">
-    <div class="must" id="must" title="Этот пункт нельзя отключить">
-      <div class="star">✦</div>
+  <div class="rv" style="--d:2.3s">
+    <div class="locked" id="must" title="Этот пункт нельзя отключить">
+      <div class="ic spin">✦</div>
       <div><b>Обсуждаем, какая ты прекрасная</b><small>обязательный пункт программы</small></div>
     </div>
   </div>
 
-  <div class="rv" style="--d:4.4s">
+  <div class="rv" style="--d:2.6s">
+    <div class="ticker" id="ticker" title="Нажми, чтобы листать"><span id="tick"></span></div>
+  </div>
+
+  <div class="rv" style="--d:2.9s">
+    <div class="label">пожелания</div>
+    <input class="txt" id="wish" type="text" placeholder="Твои пожелания к свиданию ✨" maxlength="100">
+  </div>
+
+  <div class="rv" style="--d:3.2s">
     <button class="go" id="go">Выбрать и написать в Telegram 💌</button>
   </div>
   <div class="hint" id="hint"></div>
@@ -230,17 +256,13 @@
 <script>
   const $=s=>document.querySelector(s);
   const chips=[...document.querySelectorAll('.chip')];
-  const custom=$('#custom'), dateEl=$('#date'), timeEl=$('#time'), hint=$('#hint'), must=$('#must');
+  const custom=$('#custom'), timeEl=$('#time'), hint=$('#hint');
   let pick=null;
 
-  /* дата не раньше сегодня */
-  const t=new Date(), pad=n=>String(n).padStart(2,'0');
-  dateEl.min=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
-
-  /* плывущие вверх эмодзи */
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   if(!reduce){
-    const set=['💖','✨','🎀','🍕','🎱','💅','🦋','🌸','💗','🍓'];
+    const set=['🎱','💖','✨','🍕','👑','🦷','🎀','💅','🦋','🍓'];
     for(let i=0;i<16;i++){
       const e=document.createElement('div');
       e.className='float';
@@ -255,7 +277,6 @@
     }
   }
 
-  /* искры за курсором / пальцем */
   let last=0;
   addEventListener('pointermove',ev=>{
     if(reduce)return;
@@ -271,7 +292,6 @@
     setTimeout(()=>s.remove(),800);
   });
 
-  /* взрыв эмодзи */
   function burst(x,y,list,count=12){
     if(reduce)return;
     for(let i=0;i<count;i++){
@@ -297,31 +317,49 @@
     custom.classList.toggle('show',pick==='custom');
     if(pick==='custom')custom.focus();
     const [x,y]=center(c);
-    burst(x,y,['💖','✨','🎀'],9);
+    burst(x,y,['🎱','💖','✨','🍕'],9);
     hint.textContent='';
   }));
 
-  must.addEventListener('click',()=>{
-    must.classList.remove('shake');void must.offsetWidth;must.classList.add('shake');
-    hint.textContent='Этот пункт нельзя отключить 💅';
-    const [x,y]=center(must);
-    burst(x,y,['💅','✨','👑'],8);
+  function shakeLocked(el,msg,emojis){
+    el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+    hint.textContent=msg;
+    const [x,y]=center(el);
+    burst(x,y,emojis,8);
+  }
+  $('#must').addEventListener('click',e=>shakeLocked(e.currentTarget,'Этот пункт нельзя отключить 💅',['💅','✨','👑']));
+  /* топ причин, почему ты прекрасная */
+  const reasons=[
+    'Улыбка 11 из 10 🦷',
+    'Лечит и зубы, и настроение 💖',
+    'Скоро станет королевой бильярда 👑',
+    'Топ-1 в моих планах на воскресенье ✨'
+  ];
+  let ri=0, rt;
+  const tick=$('#tick');
+  function showReason(){
+    tick.className='';void tick.offsetWidth;tick.className='in';
+    tick.innerHTML=`<b>№${ri+1}</b>${reasons[ri]}`;
+  }
+  function startTicker(){clearInterval(rt);rt=setInterval(()=>{ri=(ri+1)%reasons.length;showReason()},3200)}
+  showReason();startTicker();
+  $('#ticker').addEventListener('click',e=>{
+    ri=(ri+1)%reasons.length;showReason();startTicker();
+    burst(e.clientX,e.clientY,['💖','✨','👑'],6);
   });
 
   $('#go').addEventListener('click',()=>{
-    const what=pick==='custom'?custom.value.trim():pick;
-    if(!what){hint.textContent='Выбери, что делаем ✨';return}
-    if(!dateEl.value){hint.textContent='Выбери дату 💗';return}
+    let plan=pick==='custom'?(custom.value.trim()?'бильярд 🎱 и ещё: '+custom.value.trim():''):pick;
+    if(!plan){hint.textContent='Выбери программу ✨';return}
     if(!timeEl.value){hint.textContent='Выбери время 💗';return}
 
-    const d=new Date(dateEl.value+'T00:00:00');
-    const dTxt=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);
-    const msg=`Я выбрала: ${what}, ${dTxt}, в ${timeEl.value}. В программе обязательно: обсуждаем, какая я прекрасная ✨`;
+    const wish=$('#wish').value.trim();
+    const msg=`Я выбрала: ${plan}, в воскресенье, 6 декабря, в ${timeEl.value}.${wish?` Мои пожелания: ${wish}.`:''} В программе обязательно: обсуждаем, какая я прекрасная ✨`;
 
     try{navigator.clipboard&&navigator.clipboard.writeText(msg)}catch(e){}
     hint.textContent='Открываю Telegram… 💌';
     const [x,y]=center($('#go'));
-    burst(x,y,['💖','🎀','✨','🍕','🎱','🦋','💅','🌸'],24);
+    burst(x,y,['💖','🎀','✨','🍕','🎱','👑','🦋','🌸'],24);
     setTimeout(()=>{location.href='https://t.me/R0M4H?text='+encodeURIComponent(msg)},reduce?0:700);
   });
 </script>
